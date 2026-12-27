@@ -117,15 +117,15 @@ foreach ($InputFile in $pbfFiles) {
 
     $OutputFile = "$scriptDir\out_$fileIndex.map"
 
-    if ($fileType -eq "ram") {
+    if ($StorageType -eq "ram") {
         $env:JAVA_OPTS = "-XX:MaxRAMPercentage=92"
     } else {
         $env:JAVA_OPTS = ""
     }
 
-    Write-Host "Running osmosis ($fileType)..."
+    Write-Host "Running osmosis ($StorageType)..."
 
-    & cmd /c "$OsmosisDir\osmosis.bat" --rbf file="$InputFile" workers=4 --used-node --mapfile-writer file="$OutputFile" type=$fileType zoom-interval-conf=13,13,13,14,14,14 threads=8 tag-conf-file="$TagConfFile"
+    & cmd /c "$OsmosisDir\osmosis.bat" --rbf file="$InputFile" workers=4 --used-node --mapfile-writer file="$OutputFile" type=$StorageType zoom-interval-conf=13,13,13,14,14,14 threads=8 tag-conf-file="$TagConfFile"
 
     if (-not (Test-Path $OutputFile)) {
         Write-Warning "Osmosis did not generate file for: $fileName - skipping"
